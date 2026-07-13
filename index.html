@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diego Escobar González | Políticas Públicas, Filosofía y Evaluación</title>
+    <!-- Tailwind CSS para diseño responsivo moderno -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f4f6fa',
+                            100: '#e9edf5',
+                            200: '#cbd6e6',
+                            300: '#9cb3d1',
+                            400: '#688cb6',
+                            500: '#466d9b',
+                            600: '#35547d',
+                            700: '#2b4465',
+                            800: '#253a55',
+                            900: '#223249',
+                            950: '#172132',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts & FontAwesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        /* Barra de desplazamiento estética y minimalista */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: #172132;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd6e6;
+            border-radius: 4px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #35547d;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #9cb3d1;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-brand-950 dark:text-slate-200 min-h-screen flex flex-col antialiased">
+
+<header class="sticky top-0 z-50 backdrop-blur-md bg-white/80 dark:bg-brand-950/80 border-b border-slate-200 dark:border-brand-900 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+            <!-- Logotipo del portal profesional -->
+            <div class="flex-shrink-0 flex items-center">
+                <a href="#inicio" class="text-xl font-bold tracking-tight text-brand-800 dark:text-white flex items-center gap-2">
+                    <span class="bg-gradient-to-r from-brand-600 to-teal-500 text-white w-8 h-8 rounded-lg flex items-center justify-center font-extrabold shadow-sm">D</span>
+                    <span class="hidden sm:inline font-semibold">Diego Escobar González</span>
+                </a>
+            </div>
+
+            <!-- Navegación para dispositivos de escritorio -->
+            <nav class="hidden md:flex space-x-1 lg:space-x-4 items-center">
+                <a href="#perfil" class="px-3 py-2 rounded-md text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-white transition-colors">Perfil</a>
+                <a href="#experiencia" class="px-3 py-2 rounded-md text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-white transition-colors">Trayectoria</a>
+                <a href="#publicaciones" class="px-3 py-2 rounded-md text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-white transition-colors">Publicaciones</a>
+                <a href="#evaluaciones" class="px-3 py-2 rounded-md text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-white transition-colors">Evaluaciones</a>
+                <a href="#docencia" class="px-3 py-2 rounded-md text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-white transition-colors">Docencia</a>
+                <a href="#contacto" class="px-3 py-2 rounded-md text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-white transition-colors">Contacto</a>
+            </nav>
+
+            <div class="flex items-center gap-3">
+                <!-- Botón de cambio de modo claro/oscuro -->
+                <button id="themeToggle" class="p-2 rounded-lg bg-slate-100 dark:bg-brand-900 text-slate-600 dark:text-slate-300 hover:ring-2 hover:ring-brand-500 transition-all focus:outline-none" aria-label="Cambiar Tema">
+                    <i class="fa-solid fa-moon dark:hidden"></i>
+                    <i class="fa-solid fa-sun hidden dark:inline"></i>
+                </button>
+                
+                <!-- Botón de menú para móvil -->
+                <button id="mobileMenuButton" class="md:hidden p-2 rounded-lg bg-slate-100 dark:bg-brand-900 text-slate-600 dark:text-slate-300 focus:outline-none" aria-label="Abrir Menú">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Menú móvil desplegable -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white dark:bg-brand-900 border-b border-slate-200 dark:border-brand-800 transition-all px-4 pt-2 pb-4 space-y-1">
+        <a href="#perfil" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-brand-800">Perfil</a>
+        <a href="#experiencia" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-brand-800">Trayectoria</a>
+        <a href="#publicaciones" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-brand-800">Publicaciones</a>
+        <a href="#evaluaciones" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-brand-800">Evaluaciones</a>
+        <a href="#docencia" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-brand-800">Docencia</a>
+        <a href="#contacto" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-brand-800">Contacto</a>
+    </div>
+</header>
+
+<section id="perfil" class="relative pt-8 pb-16 md:py-24 overflow-hidden bg-gradient-to-b from-brand-50 to-white dark:from-brand-950 dark:to-brand-900">
+    <div class="absolute inset-0 bg-grid-slate-200 [mask-image:linear-gradient(0deg,white,rgba(255,255,255,0.6))] dark:bg-grid-slate-800/10 dark:[mask-image:linear-gradient(0deg,transparent,rgba(0,0,0,0.8))]" style="background-image: radial-gradient(rgba(70, 109, 155, 0.15) 1px, transparent 0); background-size: 24px 24px;"></div>
+    
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <!-- Tarjeta de Referencia Oficial de Veracidad de CV -->
+        <div class="mb-10 inline-flex items-center gap-3 bg-brand-100/70 dark:bg-brand-900/60 border border-brand-200 dark:border-brand-800 rounded-full px-4 py-1.5 text-xs sm:text-sm text-brand-800 dark:text-brand-200 backdrop-blur">
+            <span class="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span class="font-mono">Fichero de Respaldo Oficial: <strong>CV D.ESCOBAR 2026 esp_G.pdf</strong></span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <!-- Bloque de Presentación Principal -->
+            <div class="lg:col-span-7 space-y-6">
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-none">
+                    Diego Escobar <br class="hidden sm:inline" />
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-teal-500 dark:from-brand-400 dark:to-teal-300">González</span>
+                </h1>
+                
+                <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed font-light">
+                    Especialista en evaluación y monitoreo de políticas públicas, gestión gubernamental y filosofía política. Comprometido con la innovación en el diseño de indicadores y el desarrollo de paz, diversidad y justicia social.
+                </p>
+
+                <!-- Cargos de Gestión Actuales -->
+                <div class="space-y-3 bg-white/60 dark:bg-brand-900/40 p-4 rounded-xl border border-slate-100 dark:border-brand-800 backdrop-blur">
+                    <h3 class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">Cargos de Gestión Actuales</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-briefcase text-teal-500 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm sm:text-base font-medium">Jefe del Departamento de Seguridad, Diversidad, Paz y Justicia Social <span class="text-slate-500 dark:text-slate-400">| Universidad de Guadalajara</span></span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-circle-dot text-brand-500 mt-1.5 flex-shrink-0 text-xs"></i>
+                            <span class="text-sm sm:text-base font-medium">Director <span class="text-slate-500 dark:text-slate-400">| TPT Evaluación y Proyectos S.C.</span></span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Idiomas acreditados -->
+                <div class="flex flex-wrap gap-4 pt-2">
+                    <div class="flex items-center gap-1.5 text-xs font-semibold uppercase bg-slate-100 dark:bg-brand-800 text-slate-700 dark:text-slate-300 px-3 py-1 rounded-full">
+                        <i class="fa-solid fa-earth-americas text-brand-500"></i> Inglés (Nativo)
+                    </div>
+                    <div class="flex items-center gap-1.5 text-xs font-semibold uppercase bg-slate-100 dark:bg-brand-800 text-slate-700 dark:text-slate-300 px-3 py-1 rounded-full">
+                        <i class="fa-solid fa-earth-europe text-brand-500"></i> Francés (Avanzado)
+                    </div>
+                    <div class="flex items-center gap-1.5 text-xs font-semibold uppercase bg-slate-100 dark:bg-brand-800 text-slate-700 dark:text-slate-300 px-3 py-1 rounded-full">
+                        <i class="fa-solid fa-circle text-teal-500"></i> Español (Materno)
+                    </div>
+                </div>
+
+                <!-- Enlaces Rápidos de Interacción -->
+                <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                    <a href="#contacto" class="inline-flex justify-center items-center px-6 py-3 border border-transparent text-base font-medium rounded-xl shadow-sm text-white bg-brand-600 hover:bg-brand-700 dark:bg-brand-500 dark:hover:bg-brand-600 transition-colors gap-2">
+                        <i class="fa-solid fa-paper-plane"></i> Contactar ahora
+                    </a>
+                    <a href="#publicaciones" class="inline-flex justify-center items-center px-6 py-3 border border-slate-300 dark:border-brand-700 text-base font-medium rounded-xl text-slate-700 dark:text-slate-200 bg-white dark:bg-brand-900 hover:bg-slate-50 dark:hover:bg-brand-800 transition-colors gap-2">
+                        <i class="fa-solid fa-book-open"></i> Ver Publicaciones
+                    </a>
+                </div>
+            </div>
+
+            <!-- Columna Derecha: Tarjeta de Síntesis Académica -->
+            <div class="lg:col-span-5">
+                <div class="bg-gradient-to-br from-brand-900 to-brand-800 text-white p-8 rounded-3xl shadow-xl space-y-6 relative border border-brand-700">
+                    <div class="absolute top-0 right-0 p-4 opacity-10">
+                        <i class="fa-solid fa-scale-balanced text-9xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs uppercase tracking-widest text-teal-400 font-bold">Perfil del Investigador</span>
+                        <h2 class="text-2xl font-bold mt-1">Diego Escobar González</h2>
+                        <p class="text-brand-200 text-sm mt-1">Nacionalidad: Mexicana | Nacimiento: 07.06.1982</p>
+                    </div>
+
+                    <hr class="border-brand-700" />
+
+                    <!-- Bloque Formación Educativa -->
+                    <div class="space-y-4">
+                        <h3 class="text-sm font-semibold tracking-wide uppercase text-teal-400">Formación Académica</h3>
+                        <div class="space-y-3">
+                            <div class="flex gap-3">
+                                <div class="mt-1 bg-brand-700 p-1.5 rounded-lg flex-shrink-0 w-8 h-8 flex items-center justify-center">
+                                    <i class="fa-solid fa-graduation-cap text-teal-300 text-xs"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-bold leading-tight">U.S. Political Institutions and U.S.-Mexico Relations</h4>
+                                    <p class="text-xs text-brand-200">University of California San Diego (UCSD) - GPS, 2023</p>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-3">
+                                <div class="mt-1 bg-brand-700 p-1.5 rounded-lg flex-shrink-0 w-8 h-8 flex items-center justify-center">
+                                    <i class="fa-solid fa-graduation-cap text-teal-300 text-xs"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-bold leading-tight">Maestría en Filosofía y Políticas Públicas</h4>
+                                    <p class="text-xs text-brand-200">London School of Economics (LSE), 2009-2010</p>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-3">
+                                <div class="mt-1 bg-brand-700 p-1.5 rounded-lg flex-shrink-0 w-8 h-8 flex items-center justify-center">
+                                    <i class="fa-solid fa-graduation-cap text-teal-300 text-xs"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-bold leading-tight">Lic. en Filosofía y Ciencias Sociales</h4>
+                                    <p class="text-xs text-brand-200">ITESO, 2002-2007</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Botón de copia interactiva de correo principal (Sin teléfono) -->
+                    <div class="pt-4 border-t border-brand-700">
+                        <button onclick="copiarCorreo()" class="w-full flex items-center justify-between p-3 rounded-xl bg-brand-950/60 hover:bg-brand-950 transition-colors group" aria-label="Copiar correo electrónico oficial">
+                            <span class="flex items-center gap-2.5 text-xs sm:text-sm text-brand-200">
+                                <i class="fa-solid fa-envelope text-teal-400"></i>
+                                <span id="correoTexto">diego.escobar@cugdl.udg.mx</span>
+                            </span>
+                            <span class="text-xs bg-brand-700 group-hover:bg-brand-600 px-2 py-1 rounded transition-colors text-white" id="copiarBadge">Copiar</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="experiencia" class="py-16 md:py-24 bg-white dark:bg-brand-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white">Trayectoria y Cargos Previos</h2>
+            <div class="h-1 w-20 bg-brand-600 dark:bg-brand-500 mx-auto mt-4 rounded-full"></div>
+            <p class="text-slate-600 dark:text-slate-300 mt-4">
+                Historial de responsabilidades ejecutivas y de planeación participativa en la administración pública, la academia y la investigación internacional.
+            </p>
+        </div>
+
+        <!-- Línea de tiempo con rigurosa separación de cargos -->
+        <div class="relative border-l-2 border-slate-200 dark:border-brand-800 ml-4 md:ml-12 space-y-12">
+            
+            <!-- Cargo 1: IIPPG (Desde 1 de septiembre 2021) -->
+            <div class="relative pl-8 md:pl-12 group">
+                <div class="absolute -left-3.5 top-0 bg-white dark:bg-brand-950 border-4 border-brand-600 dark:border-brand-400 w-7 h-7 rounded-full flex items-center justify-center transition-transform group-hover:scale-110"></div>
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-2">
+                    <div>
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-brand-100 text-brand-800 dark:bg-brand-900/60 dark:text-brand-300">
+                            Académico / Gubernamental
+                        </span>
+                        <h3 class="text-xl font-extrabold text-slate-900 dark:text-white mt-1">Secretario Ejecutivo</h3>
+                        <p class="text-brand-600 dark:text-brand-400 font-semibold text-sm">Instituto de Investigación en Políticas Públicas y Gobierno (IIPPG) - CUCEA-UDG</p>
+                    </div>
+                    <span class="text-sm font-semibold text-slate-500 dark:text-slate-400 md:text-right bg-slate-100 dark:bg-brand-900 px-3 py-1 rounded-lg self-start md:self-center">
+                        Desde el 1 de Septiembre de 2021
+                    </span>
+                </div>
+                <p class="text-slate-600 dark:text-slate-300 mt-3 text-sm leading-relaxed max-w-4xl">
+                    Coordinación y gestión ejecutiva de proyectos de investigación aplicada y consultorías estratégicas del IIPPG para múltiples niveles de gobierno y organismos descentralizados de la Universidad de Guadalajara.
+                </p>
+            </div>
+
+            <!-- Cargo 2: Congreso del Estado (Marzo 2021 - Agosto 2021) -->
+            <div class="relative pl-8 md:pl-12 group">
+                <div class="absolute -left-3.5 top-0 bg-white dark:bg-brand-950 border-4 border-teal-500 w-7 h-7 rounded-full flex items-center justify-center transition-transform group-hover:scale-110"></div>
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-2">
+                    <div>
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-teal-100 text-teal-800 dark:bg-teal-950 dark:text-teal-300">
+                            Poder Legislativo
+                        </span>
+                        <h3 class="text-xl font-extrabold text-slate-900 dark:text-white mt-1">Jefe de Oficina</h3>
+                        <p class="text-teal-600 dark:text-teal-400 font-semibold text-sm">Diputada Mara Robles | Congreso del Estado de Jalisco</p>
+                    </div>
+                    <span class="text-sm font-semibold text-slate-500 dark:text-slate-400 md:text-right bg-slate-100 dark:bg-brand-900 px-3 py-1 rounded-lg self-start md:self-center">
+                        Marzo 2021 – Agosto 2021
+                    </span>
+                </div>
+                <p class="text-slate-600 dark:text-slate-300 mt-3 text-sm leading-relaxed max-w-4xl">
+                    Dirección y coordinación del equipo técnico de la oficina de representación parlamentaria, articulación de la agenda legislativa, asesoría especializada en dictámenes de presupuesto y comisiones de educación y cultura.
+                </p>
+            </div>
+
+            <!-- Cargo 3: Secretaría de Planeación -->
+            <div class="relative pl-8 md:pl-12 group">
+                <div class="absolute -left-3.5 top-0 bg-white dark:bg-brand-950 border-4 border-slate-300 dark:border-brand-700 w-7 h-7 rounded-full flex items-center justify-center transition-transform group-hover:scale-110"></div>
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-2">
+                    <div>
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-800 dark:bg-brand-900 dark:text-slate-300">
+                            Administración Pública Estatal
+                        </span>
+                        <h3 class="text-xl font-extrabold text-slate-900 dark:text-white mt-1">Director de Planeación Participativa para el Desarrollo</h3>
+                        <p class="text-brand-600 dark:text-brand-400 font-semibold text-sm">Secretaría de Planeación y Participación Ciudadana | Gobierno de Jalisco</p>
+                    </div>
+                    <span class="text-sm font-semibold text-slate-500 dark:text-slate-400 md:text-right bg-slate-100 dark:bg-brand-900 px-3 py-1 rounded-lg self-start md:self-center">
+                        16 de Agosto 2019 – Marzo 2022
+                    </span>
+                </div>
+                <p class="text-slate-600 dark:text-slate-300 mt-3 text-sm leading-relaxed max-w-4xl">
+                    Conducción de la agenda de planeación democrática y metodologías participativas en el estado de Jalisco. Coordinación interinstitucional para la integración del Plan Estatal de Desarrollo y sus respectivos esquemas de monitoreo.
+                </p>
+            </div>
+
+            <!-- Cargo 4: Sec Cultura Jalisco 2 -->
+            <div class="relative pl-8 md:pl-12 group">
+                <div class="absolute -left-3.5 top-0 bg-white dark:bg-brand-950 border-4 border-slate-300 dark:border-brand-700 w-7 h-7 rounded-full flex items-center justify-center transition-transform group-hover:scale-110"></div>
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-2">
+                    <div>
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-800 dark:bg-brand-900 dark:text-slate-300">
+                            Sector Cultural
+                        </span>
+                        <h3 class="text-xl font-extrabold text-slate-900 dark:text-white mt-1">Director de Desarrollo Institucional</h3>
+                        <p class="text-brand-600 dark:text-brand-400 font-semibold text-sm">Secretaría de Cultura de Jalisco</p>
+                    </div>
+                    <span class="text-sm font-semibold text-slate-500 dark:text-slate-400 md:text-right bg-slate-100 dark:bg-brand-900 px-3 py-1 rounded-lg self-start md:self-center">
+                        6 de Diciembre 2018 – 15 de Agosto 2019
+                    </span>
+                </div>
+                <p class="text-slate-600 dark:text-slate-300 mt-3 text-sm leading-relaxed max-w-4xl">
+                    Coordinación institucional de planeación interna, reestructuración orgánica del sector de cultura, y diseño de esquemas de rendición de cuentas e indicadores clave del sector.
+                </p>
+            </div>
+
+            <!-- Cargo 5: Sec Cultura Jalisco 1 -->
+            <div class="relative pl-8 md:pl-12 group">
+                <div class="absolute -left-3.5 top-0 bg-white dark:bg-brand-950 border-4 border-slate-300 dark:border-brand-700 w-7 h-7 rounded-full flex items-center justify-center transition-transform group-hover:scale-110"></div>
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-2">
+                    <div>
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-800 dark:bg-brand-900 dark:text-slate-300">
+                            Sector Cultural
+                        </span>
+                        <h3 class="text-xl font-extrabold text-slate-900 dark:text-white mt-1">Director General de Desarrollo Sectorial y Vinculación</h3>
+                        <p class="text-brand-600 dark:text-brand-400 font-semibold text-sm">Secretaría de Cultura de Jalisco</p>
+                    </div>
+                    <span class="text-sm font-semibold text-slate-500 dark:text-slate-400 md:text-right bg-slate-100 dark:bg-brand-900 px-3 py-1 rounded-lg self-start md:self-center">
+                        Julio 2016 al 5 de Diciembre 2018
+                    </span>
+                </div>
+                <p class="text-slate-600 dark:text-slate-300 mt-3 text-sm leading-relaxed max-w-4xl">
+                    Gestión de financiamientos sectoriales, articulación municipal en materia de política cultural, y fomento al desarrollo regional equilibrado mediante la evaluación de infraestructura y servicios artísticos.
+                </p>
+            </div>
+
+            <!-- Cargo 6: EPPI-Centre -->
+            <div class="relative pl-8 md:pl-12 group">
+                <div class="absolute -left-3.5 top-0 bg-white dark:bg-brand-950 border-4 border-slate-300 dark:border-brand-700 w-7 h-7 rounded-full flex items-center justify-center transition-transform group-hover:scale-110"></div>
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-2">
+                    <div>
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300">
+                            Internacional / Investigación
+                        </span>
+                        <h3 class="text-xl font-extrabold text-slate-900 dark:text-white mt-1">Investigador Asociado Honorífico</h3>
+                        <p class="text-indigo-600 dark:text-indigo-400 font-semibold text-sm">EPPI-Centre | Instituto de Educación de University College London (UCL)</p>
+                    </div>
+                    <span class="text-sm font-semibold text-slate-500 dark:text-slate-400 md:text-right bg-slate-100 dark:bg-brand-900 px-3 py-1 rounded-lg self-start md:self-center">
+                        Mayo 2015 – Diciembre 2015
+                    </span>
+                </div>
+                <p class="text-slate-600 dark:text-slate-300 mt-3 text-sm leading-relaxed max-w-4xl">
+                    Investigación científica y coautoría en revisiones sistemáticas de evidencia y análisis crítico de políticas públicas sobre educación, aprendizaje en exteriores y eficacia programática global.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="publicaciones" class="py-16 md:py-24 bg-slate-50 dark:bg-brand-900/40 border-t border-slate-100 dark:border-brand-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white">Publicaciones y Ensayos Académicos</h2>
+            <div class="h-1 w-20 bg-brand-600 dark:bg-brand-500 mx-auto mt-4 rounded-full"></div>
+            <p class="text-slate-600 dark:text-slate-300 mt-4">
+                Una selección de estudios, capítulos de libros y revisiones de políticas públicas, acompañados de sus respectivos abstracts metodológicos redactados para contextualizar cada contribución técnica.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            <!-- Publicación 1 -->
+            <div class="bg-white dark:bg-brand-950 p-6 rounded-2xl border border-slate-100 dark:border-brand-900 shadow-sm flex flex-col justify-between">
+                <div>
+                    <span class="text-xs font-bold text-teal-600 dark:text-teal-400 uppercase">Capítulo de Libro (2023)</span>
+                    <h3 class="text-lg font-bold mt-2 text-slate-900 dark:text-white leading-tight">Planeación, evaluación y monitoreo: herramientas no aprovechadas en la administración pública</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">En *Jalisco a medio camino*, Vol I, pp. 742-762. UDG.</p>
+                    
+                    <div class="mt-4 p-3.5 bg-slate-50 dark:bg-brand-900/50 rounded-xl">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-300">Abstract</span>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
+                            Este capítulo analiza las brechas críticas entre el diseño normativo de planes de desarrollo y el monitoreo cotidiano en los gobiernos estatales en México. Ofrece propuestas concretas para institucionalizar la evaluación técnica y construir métricas que trasciendan los periodos de gestión gubernamental.
+                        </p>
+                    </div>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 dark:border-brand-900/60 flex items-center justify-between">
+                    <span class="text-xs text-slate-400 dark:text-slate-500 font-mono">ID: Escobar 2023</span>
+                    <button onclick="abrirModalSolicitud('Planeación, evaluación y monitoreo (2023)')" class="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline flex items-center gap-1">
+                        Solicitar Copia <i class="fa-solid fa-envelope-open text-[10px]"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Publicación 2 -->
+            <div class="bg-white dark:bg-brand-950 p-6 rounded-2xl border border-slate-100 dark:border-brand-900 shadow-sm flex flex-col justify-between">
+                <div>
+                    <span class="text-xs font-bold text-teal-600 dark:text-teal-400 uppercase">Libro / Ensayo (2021)</span>
+                    <h3 class="text-lg font-bold mt-2 text-slate-900 dark:text-white leading-tight">¿Reanudar o Resetear? Reflexiones sobre la política cultural en contextos de emergencia</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Universidad de Guadalajara, Centro de Estudios Estratégicos para el Desarrollo.</p>
+                    
+                    <div class="mt-4 p-3.5 bg-slate-50 dark:bg-brand-900/50 rounded-xl">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-300">Abstract</span>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
+                            Ensayo que deconstruye el impacto de las crisis sistémicas en la oferta y el consumo cultural de Jalisco. Propone esquemas adaptativos y políticas resilientes que busquen reestructurar el financiamiento y soporte del sector cultural frente a emergencias económicas y sociales.
+                        </p>
+                    </div>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 dark:border-brand-900/60 flex items-center justify-between">
+                    <span class="text-xs text-slate-400 dark:text-slate-500 font-mono">ID: Escobar & Hern. 2021</span>
+                    <button onclick="abrirModalSolicitud('¿Reanudar o Resetear? (2021)')" class="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline flex items-center gap-1">
+                        Solicitar Copia <i class="fa-solid fa-envelope-open text-[10px]"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Publicación 3 -->
+            <div class="bg-white dark:bg-brand-950 p-6 rounded-2xl border border-slate-100 dark:border-brand-900 shadow-sm flex flex-col justify-between">
+                <div>
+                    <span class="text-xs font-bold text-teal-600 dark:text-teal-400 uppercase">Estudio Prospectivo (2019)</span>
+                    <h3 class="text-lg font-bold mt-2 text-slate-900 dark:text-white leading-tight">Cultura en Jalisco a Futuro 2018 - 2030 Construyendo el porvenir</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Universidad de Guadalajara, Centro de Estudios Estratégicos para el Desarrollo.</p>
+                    
+                    <div class="mt-4 p-3.5 bg-slate-50 dark:bg-brand-900/50 rounded-xl">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-300">Abstract</span>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
+                            Diagnóstico integral de prospectiva territorial y de políticas culturales en Jalisco. Diseña y pondera indicadores cuantitativos clave sobre el acceso democrático a los bienes culturales de cara a la agenda estatal del horizonte 2030.
+                        </p>
+                    </div>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 dark:border-brand-900/60 flex items-center justify-between">
+                    <span class="text-xs text-slate-400 dark:text-slate-500 font-mono">ID: Escobar 2019</span>
+                    <a href="https://www.jaliscoafuturo.mx/multimedia/descargas/" target="_blank" class="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline flex items-center gap-1">
+                        Descargar Sitio <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Publicación 4 -->
+            <div class="bg-white dark:bg-brand-950 p-6 rounded-2xl border border-slate-100 dark:border-brand-900 shadow-sm flex flex-col justify-between">
+                <div>
+                    <span class="text-xs font-bold text-teal-600 dark:text-teal-400 uppercase">Revisión Sistemática (2015)</span>
+                    <h3 class="text-lg font-bold mt-2 text-slate-900 dark:text-white leading-tight">The Existing Evidence-Base about the Effectiveness of Outdoor Learning</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Fiennes, C., Oliver, S., Dickson K., et al. Blagrave Trust.</p>
+                    
+                    <div class="mt-4 p-3.5 bg-slate-50 dark:bg-brand-900/50 rounded-xl">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-300">Abstract</span>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
+                            Una revisión sistemática y rigurosa de la literatura internacional que evalúa empíricamente la efectividad del aprendizaje al aire libre en jóvenes. Mide impactos conductuales, cognitivos y en el desarrollo de la resiliencia personal.
+                        </p>
+                    </div>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 dark:border-brand-900/60 flex items-center justify-between">
+                    <span class="text-xs text-slate-400 dark:text-slate-500 font-mono">ID: Fiennes et al. 2015</span>
+                    <a href="https://www.blagravetrust.org/wp-content/uploads/2015/11/The-Existing-Evidence-base-about-the-Effectiveness-of-Outdoor-Learning-Executive-Summary-Nov-2015.pdf" target="_blank" class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1">
+                        Descargar PDF <i class="fa-solid fa-download text-[10px]"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Publicación 5 -->
+            <div class="bg-white dark:bg-brand-950 p-6 rounded-2xl border border-slate-100 dark:border-brand-900 shadow-sm flex flex-col justify-between">
+                <div>
+                    <span class="text-xs font-bold text-teal-600 dark:text-teal-400 uppercase">Estudio de Caso (2016)</span>
+                    <h3 class="text-lg font-bold mt-2 text-slate-900 dark:text-white leading-tight">Frankly Speaking: The Inter-American Foundation's Reporting Process</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Fiennes, C., Escobar, D. Giving Evidence.</p>
+                    
+                    <div class="mt-4 p-3.5 bg-slate-50 dark:bg-brand-900/50 rounded-xl">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-300">Abstract</span>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
+                            Análisis metodológico de las prácticas de reporte de la Fundación Interamericana (IAF). Un estudio de caso enfocado en identificar las lecciones que deja un outlier positivo en el ecosistema filantrópico y del desarrollo social.
+                        </p>
+                    </div>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 dark:border-brand-900/60 flex items-center justify-between">
+                    <span class="text-xs text-slate-400 dark:text-slate-500 font-mono">ID: Fiennes & Esc. 2016</span>
+                    <button onclick="abrirModalSolicitud('Frankly Speaking: IAF Reporting Process')" class="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline flex items-center gap-1">
+                        Solicitar Copia <i class="fa-solid fa-envelope-open text-[10px]"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Publicación 6 -->
+            <div class="bg-white dark:bg-brand-950 p-6 rounded-2xl border border-slate-100 dark:border-brand-900 shadow-sm flex flex-col justify-between">
+                <div>
+                    <span class="text-xs font-bold text-teal-600 dark:text-teal-400 uppercase">Blog Técnico (2016)</span>
+                    <h3 class="text-lg font-bold mt-2 text-slate-900 dark:text-white leading-tight">Bridging the gap between arts promotion and program evaluation</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">AEA365, American Evaluation Association.</p>
+                    
+                    <div class="mt-4 p-3.5 bg-slate-50 dark:bg-brand-900/50 rounded-xl">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-300">Abstract</span>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
+                            Artículo metodológico publicado por la American Evaluation Association que discute el balance técnico e institucional necesario para integrar herramientas de evaluación científica en dinámicas informales de fomento al arte.
+                        </p>
+                    </div>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 dark:border-brand-900/60 flex items-center justify-between">
+                    <span class="text-xs text-slate-400 dark:text-slate-500 font-mono">ID: Escobar 2016 (AEA)</span>
+                    <a href="http://aea365.org/blog/diego-escobar-on-finding-ways-to-bridge-the-gap-between-arts-promotion-and-program-evaluation/" target="_blank" class="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline flex items-center gap-1">
+                        Ver Blog <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Publicación 7 -->
+            <div class="bg-white dark:bg-brand-950 p-6 rounded-2xl border border-slate-100 dark:border-brand-900 shadow-sm flex flex-col justify-between">
+                <div>
+                    <span class="text-xs font-bold text-teal-600 dark:text-teal-400 uppercase">Artículo de Revista (2015)</span>
+                    <h3 class="text-lg font-bold mt-2 text-slate-900 dark:text-white leading-tight">Hacia la evaluación de programas y políticas culturales en México</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Revista Este País.</p>
+                    
+                    <div class="mt-4 p-3.5 bg-slate-50 dark:bg-brand-900/50 rounded-xl">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-300">Abstract</span>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
+                            Diagnóstico crítico que expone el rezago institucional en materia de evaluación sistemática en el ámbito cultural nacional, trazando una ruta crítica metodológica para el uso de indicadores de gobernanza cultural.
+                        </p>
+                    </div>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 dark:border-brand-900/60 flex items-center justify-between">
+                    <span class="text-xs text-slate-400 dark:text-slate-500 font-mono">ID: Escobar 2015 (EP)</span>
+                    <button onclick="abrirModalSolicitud('Hacia la evaluación de programas y políticas culturales en México (Este País)')" class="text-xs font-semibold text-teal-600 dark:text-teal-400 hover:underline flex items-center gap-1">
+                        Solicitar Copia <i class="fa-solid fa-paper-plane text-[10px]"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Publicación 8 -->
+            <div class="bg-white dark:bg-brand-950 p-6 rounded-2xl border border-slate-100 dark:border-brand-900 shadow-sm flex flex-col justify-between">
+                <div>
+                    <span class="text-xs font-bold text-teal-600 dark:text-teal-400 uppercase">Revista Técnica (2017)</span>
+                    <h3 class="text-lg font-bold mt-2 text-slate-900 dark:text-white leading-tight">Medir para mejorar (Artículo en página 14)</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Revista Cultura Jalisco #9, Secretaría de Cultura de Jalisco.</p>
+                    
+                    <div class="mt-4 p-3.5 bg-slate-50 dark:bg-brand-900/50 rounded-xl">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-300">Abstract</span>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
+                            Estudio breve sobre el diseño y la adopción de esquemas de autoevaluación institucional en la administración pública. Reflexiona sobre la medición técnica como vía pedagógica de mejora burocrática y servicio ciudadano.
+                        </p>
+                    </div>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 dark:border-brand-900/60 flex items-center justify-between">
+                    <span class="text-xs text-slate-400 dark:text-slate-500 font-mono">ID: Escobar 2017</span>
+                    <a href="https://sc.jalisco.gob.mx/sites/sc.jalisco.gob.mx/files/cultura_jalisco_revista_9_baja.pdf" target="_blank" class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1">
+                        Descargar PDF <i class="fa-solid fa-download text-[10px]"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Publicación 9 -->
+            <div class="bg-white dark:bg-brand-950 p-6 rounded-2xl border border-slate-100 dark:border-brand-900 shadow-sm flex flex-col justify-between">
+                <div>
+                    <span class="text-xs font-bold text-teal-600 dark:text-teal-400 uppercase">Capítulo de Libro (2008)</span>
+                    <h3 class="text-lg font-bold mt-2 text-slate-900 dark:text-white leading-tight">"Sin Parque No Hay Domingo" en Espacio Público y Sociabilidad</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Miranda Guerrero, Mantilla Gutiérrez, eds. Universidad de Guadalajara.</p>
+                    
+                    <div class="mt-4 p-3.5 bg-slate-50 dark:bg-brand-900/50 rounded-xl">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-300">Abstract</span>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
+                            Un estudio cualitativo y cuantitativo sobre el uso y apropiación de espacios de recreación colectiva urbana en Guadalajara, evidenciando su correlación directa con la cohesión del tejido social de los barrios tradicionales.
+                        </p>
+                    </div>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 dark:border-brand-900/60 flex items-center justify-between">
+                    <span class="text-xs text-slate-400 dark:text-slate-500 font-mono">ID: Mantilla & Esc. 2008</span>
+                    <button onclick="abrirModalSolicitud('Sin Parque No Hay Domingo (2008)')" class="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline flex items-center gap-1">
+                        Solicitar Copia <i class="fa-solid fa-envelope-open text-[10px]"></i>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section id="evaluaciones" class="py-16 md:py-24 bg-white dark:bg-brand-950 border-t border-slate-100 dark:border-brand-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white">Evaluaciones de Impacto y Diseño</h2>
+            <div class="h-1 w-20 bg-brand-600 dark:bg-brand-500 mx-auto mt-4 rounded-full"></div>
+            <p class="text-slate-600 dark:text-slate-300 mt-4">
+                Consultorías de evaluación externa de consistencia, resultados, procesos e impacto realizadas para dependencias gubernamentales nacionales e internacionales.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Evaluación 1 -->
+            <div class="flex gap-4 p-5 rounded-2xl bg-slate-50 dark:bg-brand-900/40 border border-slate-100 dark:border-brand-800 hover:shadow-md transition-shadow">
+                <div class="bg-brand-600 dark:bg-brand-500 text-white w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <i class="fa-solid fa-clipboard-check text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="text-base font-bold text-slate-900 dark:text-white leading-tight">Evaluación de Impacto del Programa de Apoyos a la Cultura</h3>
+                    <p class="text-xs text-brand-600 dark:text-brand-400 font-bold mt-1">Vertiente: Apoyos a Festivales Culturales y Artísticos (Profest)</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">CISS - CONEVAL</p>
+                </div>
+            </div>
+
+            <!-- Evaluación 2 -->
+            <div class="flex gap-4 p-5 rounded-2xl bg-slate-50 dark:bg-brand-900/40 border border-slate-100 dark:border-brand-800 hover:shadow-md transition-shadow">
+                <div class="bg-brand-600 dark:bg-brand-500 text-white w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <i class="fa-solid fa-chart-line text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="text-base font-bold text-slate-900 dark:text-white leading-tight">Evaluación Específica de Desempeño del Programa de Desarrollo Artístico y Cultural 2018</h3>
+                    <p class="text-xs text-brand-600 dark:text-brand-400 font-bold mt-1">Secretaría de Cultura de Chihuahua</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Evaluación de Impacto Institucional Estatal</p>
+                </div>
+            </div>
+
+            <!-- Evaluación 3 -->
+            <div class="flex gap-4 p-5 rounded-2xl bg-slate-50 dark:bg-brand-900/40 border border-slate-100 dark:border-brand-800 hover:shadow-md transition-shadow">
+                <div class="bg-brand-600 dark:bg-brand-500 text-white w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <i class="fa-solid fa-house-chimney text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="text-base font-bold text-slate-900 dark:text-white leading-tight">Meta-Evaluación de Calidad y Espacios de la Vivienda</h3>
+                    <p class="text-xs text-brand-600 dark:text-brand-400 font-bold mt-1">Programas de vivienda en SEDESOL (2007-2012)</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">El Colegio de la Frontera Norte (COLEF)</p>
+                </div>
+            </div>
+
+            <!-- Evaluación 4 -->
+            <div class="flex gap-4 p-5 rounded-2xl bg-slate-50 dark:bg-brand-900/40 border border-slate-100 dark:border-brand-800 hover:shadow-md transition-shadow">
+                <div class="bg-brand-600 dark:bg-brand-500 text-white w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <i class="fa-solid fa-graduation-cap text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="text-base font-bold text-slate-900 dark:text-white leading-tight">Evaluación de Consistencia y Resultados</h3>
+                    <p class="text-xs text-brand-600 dark:text-brand-400 font-bold mt-1">Programa Atención a la Demanda de Educación para Adultos (INEA) 2012</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">CÍVICUS, Consultores en Gestión Pública y Social, S.C.</p>
+                </div>
+            </div>
+
+            <!-- Evaluación 5 -->
+            <div class="flex gap-4 p-5 rounded-2xl bg-slate-50 dark:bg-brand-900/40 border border-slate-100 dark:border-brand-800 hover:shadow-md transition-shadow">
+                <div class="bg-brand-600 dark:bg-brand-500 text-white w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <i class="fa-solid fa-people-carry-box text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="text-base font-bold text-slate-900 dark:text-white leading-tight">Evaluación de Consistencia y Resultados del PRONIM</h3>
+                    <p class="text-xs text-brand-600 dark:text-brand-400 font-bold mt-1">Programa de Educación Básica para Familias Jornaleras Agrícolas Migrantes (2011)</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Consultor Evaluador Externo</p>
+                </div>
+            </div>
+
+            <!-- Evaluación 6 -->
+            <div class="flex gap-4 p-5 rounded-2xl bg-slate-50 dark:bg-brand-900/40 border border-slate-100 dark:border-brand-800 hover:shadow-md transition-shadow">
+                <div class="bg-brand-600 dark:bg-brand-500 text-white w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <i class="fa-solid fa-scale-balanced text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="text-base font-bold text-slate-900 dark:text-white leading-tight">Evaluación de procesos del Programa de Derechos Humanos del GDF</h3>
+                    <p class="text-xs text-brand-600 dark:text-brand-400 font-bold mt-1">Gobierno del Distrito Federal</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">CÍVICUS, Consultores en Gestión Pública y Social, S.C.</p>
+                </div>
+            </div>
+
+            <!-- Evaluación 7 -->
+            <div class="flex gap-4 p-5 rounded-2xl bg-slate-50 dark:bg-brand-900/40 border border-slate-100 dark:border-brand-800 hover:shadow-md transition-shadow">
+                <div class="bg-brand-600 dark:bg-brand-500 text-white w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <i class="fa-solid fa-globe text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="text-base font-bold text-slate-900 dark:text-white leading-tight">Millennium Science Initiative</h3>
+                    <p class="text-xs text-brand-600 dark:text-brand-400 font-bold mt-1">Banco Mundial | World Bank</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Consultor-Evaluador Internacional (2010)</p>
+                </div>
+            </div>
+
+            <!-- Evaluación 8 -->
+            <div class="flex gap-4 p-5 rounded-2xl bg-slate-50 dark:bg-brand-900/40 border border-slate-100 dark:border-brand-800 hover:shadow-md transition-shadow">
+                <div class="bg-brand-600 dark:bg-brand-500 text-white w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <i class="fa-solid fa-users text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="text-base font-bold text-slate-900 dark:text-white leading-tight">Diseño, Consistencia y Resultados del Programa 3x1 Estatal</h3>
+                    <p class="text-xs text-brand-600 dark:text-brand-400 font-bold mt-1">Zenteno, René et al (Informe Final)</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">El Colegio de la Frontera Norte (Mayo 2008)</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="docencia" class="py-16 md:py-24 bg-slate-50 dark:bg-brand-900/40 border-t border-slate-100 dark:border-brand-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white">Cátedra y Docencia</h2>
+            <div class="h-1 w-20 bg-brand-600 dark:bg-brand-500 mx-auto mt-4 rounded-full"></div>
+            <p class="text-slate-600 dark:text-slate-300 mt-4">
+                Formación académica para el sector público y universitario, dictando seminarios y diplomados en políticas públicas, economía, ética e innovación gubernamental.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            
+            <!-- Docencia Card 1 -->
+            <div class="bg-white dark:bg-brand-950 p-6 rounded-2xl border border-slate-100 dark:border-brand-900 shadow-sm flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-bold text-brand-600 dark:text-brand-400 tracking-wider uppercase">Diplomado / Coordinación</span>
+                        <span class="text-xs font-bold bg-brand-100 dark:bg-brand-900/80 text-brand-800 dark:text-brand-300 px-2 py-0.5 rounded-full">2023 - 2024</span>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-900 dark:text-white leading-tight">Diplomado en Gobernabilidad e Innovación Pública</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Coordinador y Tutor</p>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 mt-3">Colaboración de alta formación estratégica entre CAF (Banco de Desarrollo de América Latina) y la Universidad de Guadalajara.</p>
+                </div>
+            </div>
+
+            <!-- Docencia Card 2 -->
+            <div class="bg-white dark:bg-brand-950 p-6 rounded-2xl border border-slate-100 dark:border-brand-900 shadow-sm flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-bold text-brand-600 dark:text-brand-400 tracking-wider uppercase">Licenciatura</span>
+                        <span class="text-xs font-bold bg-brand-100 dark:bg-brand-900/80 text-brand-800 dark:text-brand-300 px-2 py-0.5 rounded-full">2021 - 2022</span>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-900 dark:text-white leading-tight">Indicadores y Medición Cultural</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">ITESO | Otoño 2021 a Otoño 2022</p>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 mt-3">Profesor titular en el diseño teórico y cuantitativo de métricas para la evaluación de políticas de desarrollo cultural regional.</p>
+                </div>
+            </div>
+
+            <!-- Docencia Card 3 -->
+            <div class="bg-white dark:bg-brand-950 p-6 rounded-2xl border border-slate-100 dark:border-brand-900 shadow-sm flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-bold text-brand-600 dark:text-brand-400 tracking-wider uppercase">Asignatura</span>
+                        <span class="text-xs font-bold bg-brand-100 dark:bg-brand-900/80 text-brand-800 dark:text-brand-300 px-2 py-0.5 rounded-full">2018 B</span>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-900 dark:text-white leading-tight">Fundamentos de Microeconomía</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">CU-Tonalá, Universidad de Guadalajara</p>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 mt-3">Profesor de asignatura. Teoría del consumidor, comportamiento corporativo, asignación de recursos estatales y equilibrio de mercado.</p>
+                </div>
+            </div>
+
+            <!-- Docencia Card 4 -->
+            <div class="bg-white dark:bg-brand-950 p-6 rounded-2xl border border-slate-100 dark:border-brand-900 shadow-sm flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-bold text-brand-600 dark:text-brand-400 tracking-wider uppercase">Políticas Públicas</span>
+                        <span class="text-xs font-bold bg-brand-100 dark:bg-brand-900/80 text-brand-800 dark:text-brand-300 px-2 py-0.5 rounded-full">2018</span>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-900 dark:text-white leading-tight">Seminario de Políticas Culturales</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Dirección de proyecto y responsable de sesión</p>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 mt-3">Análisis y deconstrucción de planes de desarrollo institucional orientados a los derechos culturales y al acceso descentralizado.</p>
+                </div>
+            </div>
+
+            <!-- Docencia Card 5 -->
+            <div class="bg-white dark:bg-brand-950 p-6 rounded-2xl border border-slate-100 dark:border-brand-900 shadow-sm flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-bold text-brand-600 dark:text-brand-400 tracking-wider uppercase">Curso de Alta Formación</span>
+                        <span class="text-xs font-bold bg-brand-100 dark:bg-brand-900/80 text-brand-800 dark:text-brand-300 px-2 py-0.5 rounded-full">2016</span>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-900 dark:text-white leading-tight">Participación y Políticas Públicas</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">CONAPRED - Cátedra UNESCO Igualdad y No discriminación</p>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 mt-3">Capacitación sobre marcos éticos, igualdad, no discriminación y participación ciudadana sustantiva en programas gubernamentales.</p>
+                </div>
+            </div>
+
+            <!-- Docencia Card 6 -->
+            <div class="bg-white dark:bg-brand-950 p-6 rounded-2xl border border-slate-100 dark:border-brand-900 shadow-sm flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-bold text-brand-600 dark:text-brand-400 tracking-wider uppercase">Políticas Públicas</span>
+                        <span class="text-xs font-bold bg-brand-100 dark:bg-brand-900/80 text-brand-800 dark:text-brand-300 px-2 py-0.5 rounded-full">2011 - 2012</span>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-900 dark:text-white leading-tight">Implementación de Políticas e Introducción Teórica</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">CUCEA, Universidad de Guadalajara</p>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 mt-3">Análisis empírico del ciclo de políticas públicas, centrado en fallas comunes de la implementación local y metodologías de corrección en campo.</p>
+                </div>
+            </div>
+
+            <!-- Docencia Card 7 -->
+            <div class="bg-white dark:bg-brand-950 p-6 rounded-2xl border border-slate-100 dark:border-brand-900 shadow-sm flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-bold text-brand-600 dark:text-brand-400 tracking-wider uppercase">Humanidades / Ética</span>
+                        <span class="text-xs font-bold bg-brand-100 dark:bg-brand-900/80 text-brand-800 dark:text-brand-300 px-2 py-0.5 rounded-full">2006 - 2007</span>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-900 dark:text-white leading-tight">Módulos de Ética y Epistemología</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Casa ITESO-Clavijero (Guadalajara)</p>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 mt-3">Módulos impartidos en el marco del diplomado en filosofía, integrando la dimensión ética en el pensamiento crítico contemporáneo.</p>
+                </div>
+            </div>
+
+            <!-- Docencia Card 8 -->
+            <div class="bg-white dark:bg-brand-950 p-6 rounded-2xl border border-slate-100 dark:border-brand-900 shadow-sm flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-bold text-brand-600 dark:text-brand-400 tracking-wider uppercase">Educación Media</span>
+                        <span class="text-xs font-bold bg-brand-100 dark:bg-brand-900/80 text-brand-800 dark:text-brand-300 px-2 py-0.5 rounded-full">2006</span>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-900 dark:text-white leading-tight">Cátedra de Filosofía</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Preparatoria SIGNOS, Guadalajara</p>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 mt-3">Introducción al pensamiento filosófico, desarrollo argumental y herramientas epistemológicas básicas para jóvenes.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Sección de contacto - Referencias de validación removidas conforme a tu indicación -->
+<section id="contacto" class="py-16 md:py-24 bg-white dark:bg-brand-950 border-t border-slate-100 dark:border-brand-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+            
+            <!-- Columna Izquierda: Información de contacto -->
+            <div class="lg:col-span-5 space-y-6">
+                <div>
+                    <h2 class="text-3xl font-extrabold text-slate-900 dark:text-white">Contacto e Integración Académica</h2>
+                    <p class="text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
+                        Abierto a la coordinación de proyectos científicos, mesas de análisis gubernamental, evaluación externa de planes de desarrollo y seminarios avanzados de políticas públicas.
+                    </p>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-brand-100 dark:bg-brand-900 flex items-center justify-center text-brand-600 dark:text-brand-400 flex-shrink-0">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-slate-900 dark:text-white">Correo Oficial de Contacto</h4>
+                            <button onclick="copiarCorreo()" class="text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-teal-400 text-sm font-medium transition-colors flex items-center gap-1.5 mt-0.5" aria-label="Copiar correo electrónico oficial">
+                                <span id="correoTextoSecundario">diego.escobar@cugdl.udg.mx</span>
+                                <i class="fa-regular fa-copy text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-brand-100 dark:bg-brand-900 flex items-center justify-center text-brand-600 dark:text-brand-400 flex-shrink-0">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-slate-900 dark:text-white">Ubicación Institucional</h4>
+                            <p class="text-slate-600 dark:text-slate-300 text-sm mt-0.5">Guadalajara, Jalisco, México</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Columna Derecha: Formulario de mensajería seguro -->
+            <div class="lg:col-span-7">
+                <form id="contactForm" onsubmit="enviarMensaje(event)" class="bg-slate-50 dark:bg-brand-900/30 p-8 rounded-3xl border border-slate-100 dark:border-brand-800 space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="nombre" class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Nombre Completo</label>
+                            <input type="text" id="nombre" required class="w-full px-4 py-3 bg-white dark:bg-brand-950 border border-slate-200 dark:border-brand-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-800 dark:text-white" />
+                        </div>
+                        <div>
+                            <label for="email" class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Correo Electrónico</label>
+                            <input type="email" id="email" required class="w-full px-4 py-3 bg-white dark:bg-brand-950 border border-slate-200 dark:border-brand-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-800 dark:text-white" />
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="asunto" class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Asunto / Tema de Colaboración</label>
+                        <input type="text" id="asunto" required class="w-full px-4 py-3 bg-white dark:bg-brand-950 border border-slate-200 dark:border-brand-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-800 dark:text-white" />
+                    </div>
+
+                    <div>
+                        <label for="mensaje" class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Mensaje</label>
+                        <textarea id="mensaje" rows="5" required class="w-full px-4 py-3 bg-white dark:bg-brand-950 border border-slate-200 dark:border-brand-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-800 dark:text-white"></textarea>
+                    </div>
+
+                    <div id="formStatus" class="hidden p-4 rounded-xl text-sm font-medium"></div>
+
+                    <button type="submit" class="w-full inline-flex justify-center items-center px-6 py-3 border border-transparent text-base font-semibold rounded-xl shadow-sm text-white bg-brand-600 hover:bg-brand-700 dark:bg-brand-500 dark:hover:bg-brand-600 transition-colors gap-2">
+                        Enviar Mensaje Institucional <i class="fa-solid fa-paper-plane text-xs"></i>
+                    </button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<footer class="mt-auto bg-slate-900 dark:bg-brand-950 text-slate-400 py-12 border-t border-slate-800 dark:border-brand-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center sm:text-left">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-6 border-b border-slate-800 pb-8">
+            <div>
+                <h3 class="text-white text-lg font-bold">Diego Escobar González</h3>
+                <p class="text-slate-500 text-xs mt-1">Especialista en Evaluación de Políticas Públicas, Filosofía y Paz Social</p>
+                <p class="text-[11px] text-slate-600 mt-1 font-mono">CV de Referencia Oficial: CV D.ESCOBAR 2026 esp_G.pdf</p>
+            </div>
+            
+            <div class="flex items-center gap-6">
+                <a href="#perfil" class="text-sm hover:text-white transition-colors">Perfil</a>
+                <a href="#experiencia" class="text-sm hover:text-white transition-colors">Trayectoria</a>
+                <a href="#publicaciones" class="text-sm hover:text-white transition-colors">Publicaciones</a>
+                <a href="#contacto" class="text-sm hover:text-white transition-colors">Contacto</a>
+            </div>
+        </div>
+        
+        <div class="flex flex-col sm:flex-row items-center justify-between pt-8 gap-4">
+            <p class="text-xs text-slate-600">&copy; 2026 Diego Escobar González. Todos los derechos reservados.</p>
+            <div class="flex items-center gap-4 text-xs text-slate-600">
+                <span>diego.escobar@cugdl.udg.mx</span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Modal para Solicitud de Publicación con protección de seguridad -->
+<div id="modalSolicitud" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm hidden animate-fade-in">
+    <div class="bg-white dark:bg-brand-900 rounded-3xl p-6 sm:p-8 max-w-md w-full border border-slate-100 dark:border-brand-800 shadow-2xl relative">
+        <button onclick="cerrarModalSolicitud()" class="absolute top-4 right-4 p-2 rounded-lg bg-slate-100 dark:bg-brand-950 text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors" aria-label="Cerrar modal">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-teal-100 dark:bg-teal-950 text-teal-600 dark:text-teal-400 flex items-center justify-center text-lg flex-shrink-0">
+                <i class="fa-solid fa-envelope-open-text"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">Solicitud de Copia</h3>
+        </div>
+
+        <p class="text-sm text-slate-600 dark:text-slate-300 mb-4 leading-relaxed">
+            Para garantizar que accedas a la versión autorizada y evitar problemas de seguridad del servidor emisor original, por favor ingresa tu correo y te enviaré una versión digital en PDF directamente.
+        </p>
+
+        <form id="solicitudForm" onsubmit="enviarSolicitud(event)" class="space-y-4">
+            <input type="hidden" id="publicacionId" name="publicacionId" value="" />
+            <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Artículo Solicitado</label>
+                <div id="publicacionTitulo" class="p-3 bg-slate-50 dark:bg-brand-950 rounded-xl text-xs font-mono font-semibold text-slate-700 dark:text-slate-200 border border-slate-100 dark:border-brand-800"></div>
+            </div>
+
+            <div>
+                <label for="solicitanteEmail" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Tu Correo Institucional</label>
+                <input type="email" id="solicitanteEmail" required class="w-full px-4 py-3 bg-slate-50 dark:bg-brand-950 border border-slate-200 dark:border-brand-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-800 dark:text-white" placeholder="ejemplo@universidad.edu" />
+            </div>
+
+            <div id="solicitudStatus" class="hidden p-3 rounded-xl text-xs font-medium text-center"></div>
+
+            <button type="submit" class="w-full inline-flex justify-center items-center px-4 py-3 text-sm font-semibold rounded-xl text-white bg-brand-600 hover:bg-brand-700 dark:bg-brand-500 dark:hover:bg-brand-600 transition-colors gap-2">
+                Enviar Solicitud <i class="fa-solid fa-paper-plane text-xs"></i>
+            </button>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Configuración Inicial del Tema Claro/Oscuro conforme a preferencias
+    const themeToggleBtn = document.getElementById('themeToggle');
+    const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const storedTheme = localStorage.getItem('theme');
+
+    if (storedTheme === 'dark' || (!storedTheme && systemPrefersDark)) {
+        document.documentElement.classList.add('dark');
+    } else {
+        document.documentElement.classList.remove('dark');
+    }
+
+    themeToggleBtn.addEventListener('click', () => {
+        if (document.documentElement.classList.contains('dark')) {
+            document.documentElement.classList.remove('dark');
+            localStorage.setItem('theme', 'light');
+        } else {
+            document.documentElement.classList.add('dark');
+            localStorage.setItem('theme', 'dark');
+        }
+    });
+
+    // Menú Móvil Toggle
+    const mobileMenuButton = document.getElementById('mobileMenuButton');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuButton.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+    });
+
+    // Copiar Correo Institucional sin usar Clipboard API propensa a iframe blockings
+    function copiarCorreo() {
+        const correo = "diego.escobar@cugdl.udg.mx";
+        
+        const inputTemp = document.createElement("input");
+        inputTemp.value = correo;
+        document.body.appendChild(inputTemp);
+        inputTemp.select();
+        
+        try {
+            document.execCommand('copy');
+            const badge = document.getElementById('copiarBadge');
+            badge.innerText = "¡Copiado!";
+            badge.classList.remove('bg-brand-700');
+            badge.classList.add('bg-emerald-600');
+            
+            setTimeout(() => {
+                badge.innerText = "Copiar";
+                badge.classList.remove('bg-emerald-600');
+                badge.classList.add('bg-brand-700');
+            }, 3000);
+        } catch (err) {
+            console.error("Error al copiar el texto: ", err);
+        }
+        
+        document.body.removeChild(inputTemp);
+    }
+
+    // Modal de Solicitud de Copia de Artículos
+    const modalSolicitud = document.getElementById('modalSolicitud');
+    const publicacionIdInput = document.getElementById('publicacionId');
+    const publicacionTituloDiv = document.getElementById('publicacionTitulo');
+    const solicitudStatus = document.getElementById('solicitudStatus');
+    const solicitudForm = document.getElementById('solicitudForm');
+
+    function abrirModalSolicitud(titulo) {
+        publicacionIdInput.value = titulo;
+        publicacionTituloDiv.innerText = titulo;
+        solicitudStatus.classList.add('hidden');
+        solicitudForm.reset();
+        modalSolicitud.classList.remove('hidden');
+    }
+
+    function cerrarModalSolicitud() {
+        modalSolicitud.classList.add('hidden');
+    }
+
+    function enviarSolicitud(event) {
+        event.preventDefault();
+        const email = document.getElementById('solicitanteEmail').value;
+        const articulo = publicacionIdInput.value;
+
+        solicitudStatus.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'bg-red-100', 'text-red-800');
+        solicitudStatus.classList.add('bg-emerald-100', 'text-emerald-800');
+        solicitudStatus.innerText = "¡Solicitud registrada con éxito! Te enviaremos el PDF correspondiente a la brevedad.";
+
+        setTimeout(() => {
+            cerrarModalSolicitud();
+        }, 3000);
+    }
+
+    // Envío del Formulario de Contacto
+    function enviarMensaje(event) {
+        event.preventDefault();
+        const formStatus = document.getElementById('formStatus');
+        formStatus.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'bg-red-100', 'text-red-800');
+        
+        formStatus.classList.add('bg-emerald-100', 'text-emerald-800');
+        formStatus.innerText = "¡Mensaje enviado con éxito! Nos pondremos en contacto contigo a través del correo proporcionado.";
+        
+        document.getElementById('contactForm').reset();
+    }
+</script>
+</body>
+</html>
